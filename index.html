@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7628a8">
+  <link rel="stylesheet" href="style.css">
+  <title>Açaí da Praça | Cardápio</title>
+
+  
+</head>
+
+<body>
+  <main class="page">
+    <article class="menu">
+      <header class="hero">
+        <p class="eyebrow">Açaí feito com carinho</p>
+        <h1>Açaí da Praça</h1>
+        <p class="hero-description">
+          Escolha o tamanho, adicione seus acompanhamentos favoritos e monte seu pedido.
+        </p>
+      </header>
+
+      <section class="content">
+        <h2>Nosso cardápio</h2>
+        <p class="muted">Confira os tamanhos e escolha um para seu pedido.</p>
+
+        <div class="size-list">
+          <article class="size-item">
+            <div>
+              <div class="cup-frame">
+                <div class="cup" style="--cup-height: 62px; --cup-width: 39px">
+                  <span class="cup-logo">AÇAÍ</span>
+                </div>
+              </div>
+              <div class="price">R$ 12,00</div>
+            </div>
+            <div class="size-description">
+              <h3>Açaí 300 ml</h3>
+              <p>Na medida certa para matar a vontade. Cremoso e servido bem geladinho.</p>
+            </div>
+          </article>
+
+          <article class="size-item">
+            <div>
+              <div class="cup-frame">
+                <div class="cup" style="--cup-height: 80px; --cup-width: 50px">
+                  <span class="cup-logo">AÇAÍ</span>
+                </div>
+              </div>
+              <div class="price">R$ 18,00</div>
+            </div>
+            <div class="size-description">
+              <h3>Açaí 500 ml</h3>
+              <p>O tamanho ideal para aproveitar seu açaí com os acompanhamentos que você ama.</p>
+            </div>
+          </article>
+
+          <article class="size-item">
+            <div>
+              <div class="cup-frame">
+                <div class="cup" style="--cup-height: 105px; --cup-width: 66px">
+                  <span class="cup-logo">AÇAÍ</span>
+                </div>
+              </div>
+              <div class="price">R$ 24,00</div>
+            </div>
+            <div class="size-description">
+              <h3>Açaí 700 ml</h3>
+              <p>Para quem quer curtir cada colherada. Capriche nos adicionais e aproveite!</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="select-field">
+          <label for="sizeSelect"><strong>Tamanho do açaí</strong></label>
+          <select id="sizeSelect">
+            <option value="">Selecione o tamanho</option>
+            <option value="300">Açaí 300 ml — R$ 12,00</option>
+            <option value="500">Açaí 500 ml — R$ 18,00</option>
+            <option value="700">Açaí 700 ml — R$ 24,00</option>
+          </select>
+        </div>
+
+        <section class="box">
+          <h2>🍓 Escolha seus acompanhamentos</h2>
+          <p class="box-intro">Marque os itens que deseja adicionar. O valor é por porção.</p>
+
+          <div class="toppings">
+            <label class="topping">
+              <input type="checkbox" value="banana" data-price="2">
+              <span>Banana</span>
+              <strong>+ R$ 2,00</strong>
+            </label>
+
+            <label class="topping">
+              <input type="checkbox" value="morango" data-price="3">
+              <span>Morango</span>
+              <strong>+ R$ 3,00</strong>
+            </label>
+
+            <label class="topping">
+              <input type="checkbox" value="granola" data-price="2">
+              <span>Granola</span>
+              <strong>+ R$ 2,00</strong>
+            </label>
+
+            <label class="topping">
+              <input type="checkbox" value="leite-em-po" data-price="2">
+              <span>Leite em pó</span>
+              <strong>+ R$ 2,00</strong>
+            </label>
+
+            <label class="topping">
+              <input type="checkbox" value="leite-condensado" data-price="2">
+              <span>Leite condensado</span>
+              <strong>+ R$ 2,00</strong>
+            </label>
+
+            <label class="topping">
+              <input type="checkbox" value="pacoca" data-price="2">
+              <span>Paçoca</span>
+              <strong>+ R$ 2,00</strong>
+            </label>
+
+            <label class="topping">
+              <input type="checkbox" value="mel" data-price="2">
+              <span>Mel</span>
+              <strong>+ R$ 2,00</strong>
+            </label>
+          </div>
+
+          <div class="summary">
+            <span>Subtotal do açaí com acompanhamentos</span>
+            <strong id="subtotal">R$ 0,00</strong>
+          </div>
+        </section>
+
+        <section class="order">
+          <div class="order-head">
+            <h2>🛍️ Resumo do pedido</h2>
+            <strong class="total" id="total">R$ 0,00</strong>
+          </div>
+          <button class="confirm-button" id="confirm" type="button">
+            Confirmar compra
+          </button>
+        </section>
+      </section>
+
+      <footer class="footer">
+        Açaí da Praça · Feito para deixar seu dia mais gostoso 💜
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const tamanhos = {
+      "300": { nome: "Açaí 300 ml", preco: 12 },
+      "500": { nome: "Açaí 500 ml", preco: 18 },
+      "700": { nome: "Açaí 700 ml", preco: 24 }
+    };
+
+    const formatarDinheiro = valor =>
+      Number(valor).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+    const seletorTamanho = document.querySelector("#sizeSelect");
+    const acompanhamentos = document.querySelectorAll(".topping input");
+    const subtotalEl = document.querySelector("#subtotal");
+    const totalEl = document.querySelector("#total");
+function atualizarPedido() {
+      const tamanho = tamanhos[seletorTamanho.value];
+      let total = tamanho ? tamanho.preco : 0;
+
+      acompanhamentos.forEach(item => {
+        if (item.checked) total += Number(item.dataset.price);
+      });
+
+      subtotalEl.textContent = formatarDinheiro(total);
+      totalEl.textContent = formatarDinheiro(total);
+    }
+
+    seletorTamanho.addEventListener("change", atualizarPedido);
+
+    acompanhamentos.forEach(item => {
+      item.addEventListener("change", atualizarPedido);
+    });
+
+    document.querySelector("#confirm").addEventListener("click", () => {
+      const tamanho = tamanhos[seletorTamanho.value];
+
+      if (!tamanho) {
+        alert("Selecione um tamanho de açaí antes de confirmar o pedido.");
+        return;
+      }
+
+      const selecionados = [...acompanhamentos]
+        .filter(item => item.checked)
+        .map(item => item.nextElementSibling.textContent);
+
+      let total = tamanho.preco;
+
+      acompanhamentos.forEach(item => {
+        if (item.checked) total += Number(item.dataset.price);
+      });
+
+      alert(
+        "Pedido confirmado!\n\n" +
+        tamanho.nome +
+        (selecionados.length
+          ? "\nAcompanhamentos: " + selecionados.join(", ")
+          : "") +
+        "\nTotal: " + formatarDinheiro(total) +
+        "\n\nObrigado pela preferência!"
+      );
+    });
+  </script>
+</body>
+</html>
+
